@@ -5,9 +5,16 @@
       "url": "https://prompts.allardstrijker.nl/?prompt=ToetsAdaptieveToetsAIAct",
       "title": "Prompt Bibliotheek",
       "description": "",
-      "tags": [],
+      "tags": [
+        "AI",
+        "Onderwijs",
+        "Prompt",
+        "Onderzoek",
+        "Toetsing"
+      ],
       "id": "150e79bd-b425-4a3c-a4d5-57d3de0a35d8",
-      "createdAt": "2026-12-26T20:54:39.563Z"
+      "createdAt": "2026-12-26T20:54:39.563Z",
+      "updatedAt": "2026-12-26T22:26:24.093Z"
     }
   ],
   "overrides": {
