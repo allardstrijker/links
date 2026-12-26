@@ -10,6 +10,17 @@
       "createdAt": "2026-12-26T20:54:39.563Z"
     }
   ],
-  "overrides": {},
+  "overrides": {
+    "diigo-20261226-00001": {
+      "url": "https://www.bright.nl/nieuws/2173358/ai-agents-beginnen-langzaam-maar-zeker-vragen-te-stellen-over-hun-bewustzijn.html",
+      "title": "AI-agents beginnen langzaam maar zeker vragen te stellen over hun bewustzijn",
+      "description": "",
+      "tags": [
+        "AI",
+        "Digitale geletterdheid"
+      ],
+      "updatedAt": "2026-12-26T20:56:20.538Z"
+    }
+  },
   "deleted": []
 }
