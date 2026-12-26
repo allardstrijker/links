@@ -83,6 +83,16 @@
         "Agents"
       ],
       "updatedAt": "2026-12-26T23:37:16.744Z"
+    },
+    "diigo-20261226-00032": {
+      "url": "https://edusources.nl/materials/f80b8d39-1dad-4c04-954b-831c15d14117/checklist-beoordelen-genai-content",
+      "title": "Checklist beoordelen GenAI content",
+      "description": "Omdat bij GenAI-content veelgebruikte beoordelingscriteria, zoals een bekende auteur of organisatie, niet toepasbaar zijn, vraagt deze vorm van content om andere en aanvullende aandachtspunten. Speciaal voor het hoger onderwijs is daarom een checklist ontwikkeld die helpt bij het beoordelen van de kwaliteit en betrouwbaarheid van door generatieve AI gegenereerde teksten. Deze checklist is instellingsspecifiek aan te passen; in deze repository staan onder andere versies voor de Hogeschool van Amsterdam (HvA) en de Universiteit van Amsterdam (UvA). De vragen en controlevragen zijn stapsgewijs opgebouwd en ondersteunen gebruikers bij het kritisch beoordelen van aspecten als relevantie, bronvermelding, feitelijke juistheid, objectiviteit en het tonen van meerdere perspectieven. Er is zowel een printbare versie als een interactieve online versie beschikbaar. Zo kan elke gebruiker de checklist inzetten op een manier die past bij het eigen onderwijs- of onderzoeksproces. Let op: de interactieve functies – zoals per onderdeel aanklikbare checklists, en toelichtingen over ‘feiten checken’ en ‘perspectieven checken’ (zichtbaar bij ‘hoveren’) – werken alleen wanneer de checklist eerst wordt gedownload en geopend in Adobe (Acrobat). De Engelstalige varianten vind je door te zoeken op “Checklist assessing GenAI content”.",
+      "tags": [
+        "AI",
+        "Onderzoek"
+      ],
+      "updatedAt": "2026-12-26T23:39:02.502Z"
     }
   },
   "deleted": []
