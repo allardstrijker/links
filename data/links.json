@@ -4,17 +4,17 @@
     {
       "url": "https://prompts.allardstrijker.nl/?prompt=ToetsAdaptieveToetsAIAct",
       "title": "Prompt Bibliotheek",
-      "description": "Neemt een adaptieve toets over de AI Act af, geeft studieadvies en maakt een CSV met vragen die aansluiten bij de aangeleverde kaders.",
+      "description": "Verzameling van prompts die ook meteen uit te voeren zijn met voorbeelden.",
       "tags": [
         "AI",
+        "Toetsing",
         "Onderwijs",
-        "Prompt",
         "Onderzoek",
-        "Toetsing"
+        "Prompt"
       ],
       "id": "150e79bd-b425-4a3c-a4d5-57d3de0a35d8",
       "createdAt": "2026-12-26T20:54:39.563Z",
-      "updatedAt": "2026-12-26T22:26:24.093Z",
+      "updatedAt": "2026-12-26T23:01:43.306Z",
       "enrichment": {
         "checkedAt": "2026-12-26T22:42:41+00:00",
         "status": "metadata",
