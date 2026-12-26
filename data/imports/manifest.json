@@ -1,0 +1,172 @@
+{
+  "version": 2,
+  "source": "Diigo",
+  "exportDate": "2026-12-26",
+  "total": 4719,
+  "chunks": [
+    {
+      "path": "data/imports/part-001.json",
+      "count": 271,
+      "bytes": 229457
+    },
+    {
+      "path": "data/imports/part-002.json",
+      "count": 236,
+      "bytes": 229581
+    },
+    {
+      "path": "data/imports/part-003.json",
+      "count": 233,
+      "bytes": 229198
+    },
+    {
+      "path": "data/imports/part-004.json",
+      "count": 234,
+      "bytes": 229692
+    },
+    {
+      "path": "data/imports/part-005.json",
+      "count": 288,
+      "bytes": 229550
+    },
+    {
+      "path": "data/imports/part-006.json",
+      "count": 278,
+      "bytes": 229710
+    },
+    {
+      "path": "data/imports/part-007.json",
+      "count": 262,
+      "bytes": 228505
+    },
+    {
+      "path": "data/imports/part-008.json",
+      "count": 263,
+      "bytes": 229884
+    },
+    {
+      "path": "data/imports/part-009.json",
+      "count": 256,
+      "bytes": 229672
+    },
+    {
+      "path": "data/imports/part-010.json",
+      "count": 245,
+      "bytes": 229574
+    },
+    {
+      "path": "data/imports/part-011.json",
+      "count": 296,
+      "bytes": 229773
+    },
+    {
+      "path": "data/imports/part-012.json",
+      "count": 323,
+      "bytes": 229652
+    },
+    {
+      "path": "data/imports/part-013.json",
+      "count": 323,
+      "bytes": 229705
+    },
+    {
+      "path": "data/imports/part-014.json",
+      "count": 340,
+      "bytes": 229556
+    },
+    {
+      "path": "data/imports/part-015.json",
+      "count": 340,
+      "bytes": 229367
+    },
+    {
+      "path": "data/imports/part-016.json",
+      "count": 430,
+      "bytes": 229833
+    },
+    {
+      "path": "data/imports/part-017.json",
+      "count": 101,
+      "bytes": 46860
+    }
+  ],
+  "catalogs": [
+    {
+      "path": "data/imports/catalog-001.json",
+      "count": 1057,
+      "bytes": 229975
+    },
+    {
+      "path": "data/imports/catalog-002.json",
+      "count": 1191,
+      "bytes": 229965
+    },
+    {
+      "path": "data/imports/catalog-003.json",
+      "count": 1179,
+      "bytes": 229926
+    },
+    {
+      "path": "data/imports/catalog-004.json",
+      "count": 1181,
+      "bytes": 229967
+    },
+    {
+      "path": "data/imports/catalog-005.json",
+      "count": 111,
+      "bytes": 19175
+    }
+  ],
+  "searches": [
+    {
+      "path": "data/imports/search-001.json",
+      "count": 402,
+      "bytes": 229613
+    },
+    {
+      "path": "data/imports/search-002.json",
+      "count": 341,
+      "bytes": 227101
+    },
+    {
+      "path": "data/imports/search-003.json",
+      "count": 393,
+      "bytes": 229843
+    },
+    {
+      "path": "data/imports/search-004.json",
+      "count": 422,
+      "bytes": 229956
+    },
+    {
+      "path": "data/imports/search-005.json",
+      "count": 386,
+      "bytes": 229215
+    },
+    {
+      "path": "data/imports/search-006.json",
+      "count": 396,
+      "bytes": 229124
+    },
+    {
+      "path": "data/imports/search-007.json",
+      "count": 398,
+      "bytes": 229790
+    },
+    {
+      "path": "data/imports/search-008.json",
+      "count": 554,
+      "bytes": 229995
+    },
+    {
+      "path": "data/imports/search-009.json",
+      "count": 596,
+      "bytes": 229877
+    },
+    {
+      "path": "data/imports/search-010.json",
+      "count": 831,
+      "bytes": 218389
+    }
+  ]
+}

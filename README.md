@@ -1,6 +1,6 @@
 # Links
 
-Een openbare, doorzoekbare webcollectie voor Allard Strijker. De website draait op GitHub Pages. De links worden centraal opgeslagen in `data/links.json`.
+Een openbare, doorzoekbare webcollectie voor Allard Strijker. De website draait op GitHub Pages. Nieuwe links en wijzigingen worden centraal opgeslagen in `data/links.json`; geïmporteerde Diigo records zijn verdeeld over statische bronbestanden.
 
 ## Website
 
@@ -32,6 +32,18 @@ De GitHub Pages website heeft geen server die onbeveiligde POST verzoeken accept
 
 Alle links, titels, tags en notities zijn openbaar, inclusief de geschiedenis. Bewaar geen vertrouwelijke adressen, sessiecodes of persoonsgegevens. Veel gangbare geheime URL parameters worden tegengehouden, maar dat is geen volledige controle. Verwijderen uit de lijst verwijdert eerdere commits niet. Deel je token nooit via een URL, chat of commit. Trek een gelekt token onmiddellijk in.
 
-De website haalt de nieuwste data direct bij de GitHub API op en valt terug op de gepubliceerde Pages versie als de API niet bereikbaar is. De GitHub API heeft een verzoeklimiet voor niet ingelogde bezoekers. De JSON opslag is geschikt voor een persoonlijke verzameling; bij 900 KB blokkeert de applicatie verdere groei om de Contents API limiet te vermijden.
+De website haalt de nieuwste data direct bij de GitHub API op en valt terug op de gepubliceerde Pages versie als de API niet bereikbaar is. De GitHub API heeft een verzoeklimiet voor niet ingelogde bezoekers. Bij 900 KB blokkeert de applicatie verdere groei van het wijzigingsbestand om de Contents API limiet te vermijden. Het geïmporteerde archief is verdeeld over meerdere bestanden.
 
 De extensie is niet gepubliceerd in de Chrome Web Store en wordt lokaal geïnstalleerd.
+
+## Diigo migratie (26 december 2026)
+
+De Chrome HTML export bevat 5.517 records. De bron bevat URL, titel, tags, omschrijving, twee tijdstempels en zichtbaarheid. De openbare collectie bevat 4.719 records; 786 oorspronkelijk privé en 12 records met een URL of tekst die mogelijk een toegangscode bevat, zijn buiten GitHub gehouden in een afgeschermd JSON bestand. Het oorspronkelijke ZIP bestand is bewaard bij de gebruiker. De geëxporteerde tags en tijdstempels zijn overgenomen, inclusief records met dezelfde URL. Er waren geen afzonderlijke velden voor highlights, leesstatus of bijlagen in deze HTML export.
+
+De site gebruikt een kleine catalogus voor sorteren, tags en jaren. Alleen de detailbestanden voor de zichtbare pagina worden geladen; de volledige tekstzoekindex wordt pas bij zoeken geladen. Er wordt per pagina een beperkt aantal kaarten getoond. Export laadt de volledige openbare collectie alleen op verzoek.
+
+De geïmporteerde openbare gegevens zijn onveranderlijke bronbestanden in `data/imports/`. Nieuwe links en wijzigingen staan in `data/links.json`. Een verwijderde import wordt verborgen in de weergave; de oorspronkelijke bron en Git geschiedenis blijven staan. De nieuwe extensie controleert de geïmporteerde URL index op duplicaten. Herlaad een eerder geïnstalleerde extensie met de vernieuwde bestanden.
+
+Open het afgeschermde JSON bestand via de website om de lokale collectie te raadplegen; het wordt uitsluitend in het geheugen van dat tabblad geladen, niet opgeslagen of geüpload. Sluit het tabblad of vernieuw de pagina om de lokale collectie te wissen uit de weergave.
+
+De vormgeving en navigatie gebruiken het gedeelde kleurenschema en de kolommen van DGAI2026 en Onderwijsnieuws, inclusief de bestaande Nieuws bannerillustratie.
