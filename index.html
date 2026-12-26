@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#153d48">
+<title>Links | Mijn webcollectie</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="store.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="topinner"><a class="brand" href="./">Links<span>Webcollectie</span></a><nav><a href="#verzameling">Verzameling</a><a href="#installatie">Chrome extensie</a><button type="button" class="button light" id="newLink">Link toevoegen</button></nav></div>
+</header>
+<main>
+<section class="intro" id="verzameling"><div><p class="eyebrow">JOUW WEBBIBLIOTHEEK</p><h1>Bewaar wat<br>je wilt terugvinden.</h1><p>Een centrale verzameling van artikelen, websites en bronnen.</p></div><div class="total"><strong id="total">…</strong><span>opgeslagen links</span></div></section>
+<div class="layout">
+<aside class="sidebar"><h2>Verzameling</h2><button class="filter active" data-mode="all" id="allFilter">Alle links <span id="allCount">0</span></button><button class="filter" data-mode="untagged" id="untaggedFilter">Zonder tags <span id="untaggedCount">0</span></button><h2 class="tagHeading">Tags</h2><div id="tags"></div><p class="muted small" id="noTags">Tags verschijnen hier zodra je links opslaat.</p><div class="sidebarFoot"><a href="https://github.com/allardstrijker/links" target="_blank" rel="noopener noreferrer">GitHub repository</a><button type="button" class="textButton" id="export">Exporteer JSON</button></div></aside>
+<section class="results" aria-labelledby="resultsHeading"><div class="toolbar"><div class="search"><label for="search">Zoeken</label><input id="search" type="search" placeholder="Zoek op titel, URL, tag of notitie"></div><div><label for="sort">Sorteren</label><select id="sort"><option value="recent">Nieuwste eerst</option><option value="oldest">Oudste eerst</option><option value="az">Titel A–Z</option></select></div><button type="button" id="refresh" class="button secondary">Vernieuwen</button></div><div class="resultmeta"><h2 id="resultsHeading">Alle links</h2><span id="count" aria-live="polite"></span></div><p id="status" role="status" class="status">Links laden…</p><div id="cards"></div>
+<div id="empty" class="empty" hidden><h3 id="emptyTitle">Nog geen links</h3><p id="emptyCopy">Sla een website op via de Chrome extensie of voeg handmatig een URL toe.</p><button class="button" id="emptyAdd" type="button">Eerste link toevoegen</button></div></section>
+</div>
+<section id="installatie" class="install"><div><h2>Links opslaan vanuit Chrome</h2><p>Gebruik de extensie om de geopende pagina direct aan je collectie toe te voegen. Of open het formulier met de bookmarklet.</p><div class="actions"><a class="button" href="chrome-extensie.zip" download>Chrome extensie downloaden</a><a id="bookmarklet" class="button secondary" href="#">Link bewaren</a></div><p class="small muted">Sleep ‘Link bewaren’ naar je bladwijzerbalk. Klik erop bij een website om de URL mee te nemen naar het formulier.</p></div><div class="steps"><strong>Eenmalige installatie</strong><ol><li>Download en pak het ZIP bestand uit.</li><li>Open <code>chrome://extensions</code>.</li><li>Activeer ontwikkelaarsmodus en kies <strong>Uitgepakte extensie laden</strong>.</li><li>Selecteer de uitgepakte map en configureer je GitHub token in de extensie.</li></ol></div></section>
+</main>
+<footer><span>Links · Openbare webcollectie</span><a href="https://github.com/allardstrijker/links" target="_blank" rel="noopener noreferrer">Broncode op GitHub</a></footer>
+<dialog id="dialog"><form id="linkForm"><div class="dialogHead"><h2 id="dialogTitle">Link toevoegen</h2><button class="textButton" id="closeDialog" type="button">Sluiten</button></div><p class="notice">Alles wat je opslaat is openbaar, ook de notities en het wijzigingsverleden. Gebruik geen privélinks of URL's met toegangscodes.</p><input id="editId" type="hidden"><label for="url">URL</label><input type="url" id="url" required placeholder="https://voorbeeld.nl" maxlength="4096"><label for="title">Titel</label><input id="title" maxlength="300" placeholder="Titel van de pagina"><label for="tagInput">Tags</label><input id="tagInput" placeholder="AI, onderwijs, toetsing"><label for="description">Notitie</label><textarea id="description" rows="3" maxlength="4000" placeholder="Waarom wil je deze bron bewaren?"></textarea><label for="token">GitHub token</label><input id="token" type="password" autocomplete="off" placeholder="Plak je persoonlijke token"><p class="small muted">Alleen nodig voor wijzigingen. Het token wordt vanuit dit tabblad uitsluitend naar GitHub verstuurd en niet blijvend opgeslagen. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Token aanmaken</a>. Kies uitsluitend deze repository en Contents: Read and write.</p><p id="formStatus" role="status" class="status"></p><div class="dialogActions"><button type="button" id="delete" class="button danger" hidden>Verwijderen</button><button type="submit" id="save" class="button">Opslaan op GitHub</button></div></form></dialog>
+</body>
+</html>
