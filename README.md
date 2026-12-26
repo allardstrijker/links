@@ -42,8 +42,14 @@ De Chrome HTML export bevat 5.517 records. De bron bevat URL, titel, tags, omsch
 
 De site gebruikt een kleine catalogus voor sorteren, tags en jaren. Alleen de detailbestanden voor de zichtbare pagina worden geladen; de volledige tekstzoekindex wordt pas bij zoeken geladen. Er wordt per pagina een beperkt aantal kaarten getoond. Export laadt de volledige openbare collectie alleen op verzoek.
 
-De geïmporteerde openbare gegevens zijn onveranderlijke bronbestanden in `data/imports/`. Nieuwe links en wijzigingen staan in `data/links.json`. Een verwijderde import wordt verborgen in de weergave; de oorspronkelijke bron en Git geschiedenis blijven staan. De nieuwe extensie controleert de geïmporteerde URL index op duplicaten. Herlaad een eerder geïnstalleerde extensie met de vernieuwde bestanden.
+De geïmporteerde openbare gegevens staan in `data/imports/`. Nieuwe links en wijzigingen staan in `data/links.json`. Een verwijderde import wordt verborgen in de weergave; de oorspronkelijke bron en Git geschiedenis blijven staan. De nieuwe extensie controleert de geïmporteerde URL index op duplicaten. Herlaad een eerder geïnstalleerde extensie met de vernieuwde bestanden.
 
 Open het afgeschermde JSON bestand via de website om de lokale collectie te raadplegen; het wordt uitsluitend in het geheugen van dat tabblad geladen, niet opgeslagen of geüpload. Sluit het tabblad of vernieuw de pagina om de lokale collectie te wissen uit de weergave.
 
 De vormgeving en navigatie gebruiken het gedeelde kleurenschema en de kolommen van DGAI2026 en Onderwijsnieuws, inclusief de bestaande Nieuws bannerillustratie.
+
+## Tags en websitecontrole
+
+Op 26 december 2026 zijn de openbare records gecontroleerd op ontbrekende omschrijvingen en tags. Spelling, hoofdletters en duidelijke tagvarianten zijn gestandaardiseerd, bijvoorbeeld AI, Digitale geletterdheid, Digital literacy, Computational thinking, Learning analytics en E-learning. Nederlandse en Engelse termen blijven afzonderlijk. De oorspronkelijke Diigo tags zijn behouden in diigo.tagsRaw en de historie van GitHub. Nieuwe links worden ook bij het opslaan met de website en Chrome extensie genormaliseerd.
+
+De websitecontrole vult alleen ontbrekende omschrijvingen aan met korte bronbeschrijvingen of brongebaseerde samenvattingen. Bij onbereikbare of gewijzigde websites blijft de omschrijving leeg. De herkomst en controlestatus staan bij Gegevens. Gebruik Zonder omschrijving om deze records makkelijk terug te vinden. Afgeschermde links worden niet opgevraagd of gewijzigd.

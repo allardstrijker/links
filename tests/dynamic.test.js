@@ -38,6 +38,10 @@ const wait=async f=>{for(let i=0;i<200;i++){if(f())return;await new Promise(r=>s
  get("search").value="bright.nl";get("search").listeners.input({target:get("search")});
  await wait(()=>requests.some(x=>/search-/.test(x))&&get("status").textContent===""&&get("count").textContent!=="4.719 links");
  assert.ok(requests.filter(x=>/search-/.test(x)).length>0);
+ get("search").value="";get("search").listeners.input({target:get("search")});await wait(()=>get("count").textContent==="4.719 links");
+ get("noDescriptionFilter").click();await wait(()=>get("count").textContent==="549 links");
+ assert.equal(get("noDescriptionCount").textContent,"549");assert.equal(get("resultsHeading").textContent,"Zonder omschrijving");
+ get("allFilter").click();await wait(()=>get("count").textContent==="4.719 links");
  const privateFile={localOnly:true,links:[{id:"private-test",url:"https://example.com/",title:"Afgeschermd testrecord",description:"Notitie",tags:["privé"],createdAt:"2026-01-01T00:00:00Z"}]};
  get("search").value="";get("search").listeners.input({target:get("search")});await wait(()=>get("count").textContent==="4.719 links");
  const before=requests.length;

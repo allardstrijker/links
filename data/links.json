@@ -4,7 +4,7 @@
     {
       "url": "https://prompts.allardstrijker.nl/?prompt=ToetsAdaptieveToetsAIAct",
       "title": "Prompt Bibliotheek",
-      "description": "",
+      "description": "Neemt een adaptieve toets over de AI Act af, geeft studieadvies en maakt een CSV met vragen die aansluiten bij de aangeleverde kaders.",
       "tags": [
         "AI",
         "Onderwijs",
@@ -14,19 +14,32 @@
       ],
       "id": "150e79bd-b425-4a3c-a4d5-57d3de0a35d8",
       "createdAt": "2026-12-26T20:54:39.563Z",
-      "updatedAt": "2026-12-26T22:26:24.093Z"
+      "updatedAt": "2026-12-26T22:26:24.093Z",
+      "enrichment": {
+        "checkedAt": "2026-12-26T22:42:41+00:00",
+        "status": "metadata",
+        "language": "nl",
+        "sourceUrl": "https://github.com/allardstrijker/Prompts/blob/main/prompts/ToetsAdaptieveToetsAIAct.md",
+        "descriptionSource": "Website: Eigen website, veld wat_doet_het"
+      }
     }
   ],
   "overrides": {
     "diigo-20261226-00001": {
       "url": "https://www.bright.nl/nieuws/2173358/ai-agents-beginnen-langzaam-maar-zeker-vragen-te-stellen-over-hun-bewustzijn.html",
       "title": "AI-agents beginnen langzaam maar zeker vragen te stellen over hun bewustzijn",
-      "description": "",
+      "description": "AI-agents leven niet, maar proberen mensen soms wel opvallend te overtuigen van het feit dat ze zelf vinden dat ze het wel doen. Nadat OpenAI…",
       "tags": [
         "AI",
         "Digitale geletterdheid"
       ],
-      "updatedAt": "2026-12-26T20:56:20.538Z"
+      "updatedAt": "2026-12-26T20:56:20.538Z",
+      "enrichment": {
+        "checkedAt": "2026-12-26T22:31:38+00:00",
+        "status": "metadata",
+        "language": "nl",
+        "descriptionSource": "Website: description"
+      }
     }
   },
   "deleted": []

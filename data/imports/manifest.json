@@ -7,166 +7,166 @@
     {
       "path": "data/imports/part-001.json",
       "count": 271,
-      "bytes": 229457
+      "bytes": 235187
     },
     {
       "path": "data/imports/part-002.json",
       "count": 236,
-      "bytes": 229581
+      "bytes": 231285
     },
     {
       "path": "data/imports/part-003.json",
       "count": 233,
-      "bytes": 229198
+      "bytes": 232332
     },
     {
       "path": "data/imports/part-004.json",
       "count": 234,
-      "bytes": 229692
+      "bytes": 242516
     },
     {
       "path": "data/imports/part-005.json",
       "count": 288,
-      "bytes": 229550
+      "bytes": 242538
     },
     {
       "path": "data/imports/part-006.json",
       "count": 278,
-      "bytes": 229710
+      "bytes": 236139
     },
     {
       "path": "data/imports/part-007.json",
       "count": 262,
-      "bytes": 228505
+      "bytes": 229736
     },
     {
       "path": "data/imports/part-008.json",
       "count": 263,
-      "bytes": 229884
+      "bytes": 237740
     },
     {
       "path": "data/imports/part-009.json",
       "count": 256,
-      "bytes": 229672
+      "bytes": 236239
     },
     {
       "path": "data/imports/part-010.json",
       "count": 245,
-      "bytes": 229574
+      "bytes": 230748
     },
     {
       "path": "data/imports/part-011.json",
       "count": 296,
-      "bytes": 229773
+      "bytes": 231165
     },
     {
       "path": "data/imports/part-012.json",
       "count": 323,
-      "bytes": 229652
+      "bytes": 231791
     },
     {
       "path": "data/imports/part-013.json",
       "count": 323,
-      "bytes": 229705
+      "bytes": 231829
     },
     {
       "path": "data/imports/part-014.json",
       "count": 340,
-      "bytes": 229556
+      "bytes": 235102
     },
     {
       "path": "data/imports/part-015.json",
       "count": 340,
-      "bytes": 229367
+      "bytes": 233710
     },
     {
       "path": "data/imports/part-016.json",
       "count": 430,
-      "bytes": 229833
+      "bytes": 263371
     },
     {
       "path": "data/imports/part-017.json",
       "count": 101,
-      "bytes": 46860
+      "bytes": 55055
     }
   ],
   "catalogs": [
     {
       "path": "data/imports/catalog-001.json",
       "count": 1057,
-      "bytes": 229975
+      "bytes": 236968
     },
     {
       "path": "data/imports/catalog-002.json",
       "count": 1191,
-      "bytes": 229965
+      "bytes": 237729
     },
     {
       "path": "data/imports/catalog-003.json",
       "count": 1179,
-      "bytes": 229926
+      "bytes": 235948
     },
     {
       "path": "data/imports/catalog-004.json",
       "count": 1181,
-      "bytes": 229967
+      "bytes": 235363
     },
     {
       "path": "data/imports/catalog-005.json",
       "count": 111,
-      "bytes": 19175
+      "bytes": 19664
     }
   ],
   "searches": [
     {
       "path": "data/imports/search-001.json",
       "count": 402,
-      "bytes": 229613
+      "bytes": 231845
     },
     {
       "path": "data/imports/search-002.json",
       "count": 341,
-      "bytes": 227101
+      "bytes": 228098
     },
     {
       "path": "data/imports/search-003.json",
       "count": 393,
-      "bytes": 229843
+      "bytes": 232401
     },
     {
       "path": "data/imports/search-004.json",
       "count": 422,
-      "bytes": 229956
+      "bytes": 231029
     },
     {
       "path": "data/imports/search-005.json",
       "count": 386,
-      "bytes": 229215
+      "bytes": 229628
     },
     {
       "path": "data/imports/search-006.json",
       "count": 396,
-      "bytes": 229124
+      "bytes": 229883
     },
     {
       "path": "data/imports/search-007.json",
       "count": 398,
-      "bytes": 229790
+      "bytes": 230240
     },
     {
       "path": "data/imports/search-008.json",
       "count": 554,
-      "bytes": 229995
+      "bytes": 230275
     },
     {
       "path": "data/imports/search-009.json",
       "count": 596,
-      "bytes": 229877
+      "bytes": 230508
     },
     {
       "path": "data/imports/search-010.json",
       "count": 831,
-      "bytes": 218389
+      "bytes": 222653
     }
   ]
 }

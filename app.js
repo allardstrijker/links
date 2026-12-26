@@ -6,12 +6,12 @@ function el(tag,text,cls){const node=document.createElement(tag);if(text!==undef
 function status(id,message,error=false){$(id).textContent=message;$(id).classList.toggle("error",error);}
 const fmt=n=>new Intl.NumberFormat("nl-NL").format(n);
 function validRecord(l){return l&&typeof l.id==="string"&&typeof l.url==="string"&&typeof l.title==="string"&&Array.isArray(l.tags)&&l.tags.every(t=>typeof t==="string")&&typeof l.description==="string";}
-function recordMeta(l){return {id:l.id,title:l.title,createdAt:l.createdAt,tags:l.tags,record:l};}
+function recordMeta(l,canonical=true){return {id:l.id,title:l.title,createdAt:l.createdAt,tags:canonical?S.cleanTags(l.tags):l.tags,hasDescription:!!l.description?.trim(),record:l};}
 function publicMeta(){
   const deleted=new Set(overlay.deleted||[]),mods=overlay.overrides||{};
-  return [...overlay.links.map(recordMeta),...catalog.filter(r=>!deleted.has(r.id)).map(r=>mods[r.id]?{...r,title:mods[r.id].title,tags:mods[r.id].tags,changed:mods[r.id]}:r)];
+  return [...overlay.links.map(l=>recordMeta(l)),...catalog.filter(r=>!deleted.has(r.id)).map(r=>mods[r.id]?{...r,title:mods[r.id].title,tags:S.cleanTags(mods[r.id].tags),hasDescription:!!mods[r.id].description?.trim(),changed:mods[r.id]}:r)];
 }
-function currentMeta(){return scope==="private"?privateRows.map(recordMeta):publicMeta();}
+function currentMeta(){return scope==="private"?privateRows.map(l=>recordMeta(l,false)):publicMeta();}
 function getYear(r){return typeof r.createdAt==="string"?r.createdAt.slice(0,4):"";}
 function dateText(value){if(!value)return "Onbekend";const d=new Date(value);return Number.isNaN(d.getTime())?"Onbekend":d.toLocaleDateString("nl-NL",{day:"numeric",month:"long",year:"numeric"});}
 async function json(path){const res=await fetch(path,{cache:"no-cache"});if(!res.ok)throw Error("Kon "+path+" niet laden ("+res.status+").");return res.json();}
@@ -24,7 +24,7 @@ async function loadCatalog(){
   if(catalogReady)return;
   manifest=await json("data/imports/manifest.json");
   const parts=await readBatches(manifest.catalogs,c=>json(c.path));
-  catalog=parts.flatMap(p=>p.rows.map(([id,path,title,createdAt,tags])=>({id,path,title,createdAt,tags})));
+  catalog=parts.flatMap(p=>p.rows.map(([id,path,title,createdAt,tags,hasDescription])=>({id,path,title,createdAt,tags:S.cleanTags(tags),hasDescription})));
   if(catalog.length!==manifest.total||new Set(catalog.map(r=>r.id)).size!==catalog.length)throw Error("De Diigo catalogus is onvolledig.");
   catalogReady=true;
 }
@@ -40,17 +40,18 @@ async function chunk(path){
   chunks.set(path,item);while(chunks.size>4)chunks.delete(chunks.keys().next().value);return item;
 }
 async function fullRecord(meta){
-  if(meta.record)return meta.record;
+  if(meta.record)return scope==='public'?{...meta.record,tags:S.cleanTags(meta.record.tags)}:meta.record;
   const record=(await chunk(meta.path)).get(meta.id);
   if(!record)throw Error("Een resultaat ontbreekt in het archief.");
-  return meta.changed?{...record,...meta.changed}:record;
+  const result=meta.changed?{...record,...meta.changed}:record;return {...result,tags:S.cleanTags(result.tags)};
 }
 function nav(meta){
   const pub=publicMeta(),counts=new Map(),years=new Map();
   for(const r of meta){const y=getYear(r);if(y)years.set(y,(years.get(y)||0)+1);for(const t of new Set((r.tags||[]).map(t=>t.toLowerCase()))){const e=counts.get(t)||{text:r.tags.find(a=>a.toLowerCase()===t),count:0};e.count++;counts.set(t,e);}}
   $("total").textContent=catalogReady?fmt(pub.length):"…";$("allCount").textContent=catalogReady?fmt(pub.length):"…";$("privateCount").textContent=fmt(privateRows.length);
   $("untaggedCount").textContent=fmt(meta.filter(r=>!r.tags?.length).length);
-  $("allFilter").classList.toggle("active",scope==="public"&&filter==="all");$("privateFilter").classList.toggle("active",scope==="private"&&filter==="all");$("untaggedFilter").classList.toggle("active",filter==="untagged");
+  $("noDescriptionCount").textContent=fmt(meta.filter(r=>r.hasDescription===false).length);
+  $("allFilter").classList.toggle("active",scope==="public"&&filter==="all");$("privateFilter").classList.toggle("active",scope==="private"&&filter==="all");$("untaggedFilter").classList.toggle("active",filter==="untagged");$("noDescriptionFilter").classList.toggle("active",filter==="noDescription");
   $("year").replaceChildren(el("option","Alle jaren"));$("year").firstChild.value="";
   for(const y of [...years.keys()].sort().reverse()){const opt=el("option",y+" ("+fmt(years.get(y))+")");opt.value=y;$("year").append(opt);}if(!years.has(year))year="";$("year").value=year;
   const match=[...counts].filter(([key])=>key.includes(tagQuery.toLowerCase().trim())).sort((a,b)=>b[1].count-a[1].count||a[1].text.localeCompare(b[1].text,"nl"));
@@ -73,10 +74,16 @@ function makeCard(l){
   const foot=el("div",undefined,"cardFoot"),chips=el("div",undefined,"chips");
   for(const t of (l.tags||[]).slice(0,6)){const c=el("button",t,"chip");c.type="button";c.addEventListener("click",()=>changeFilter("tag",t.toLowerCase()));chips.append(c);}
   const edit=el("button","Bewerken","textButton");edit.type="button";edit.addEventListener("click",()=>openForm(l));foot.append(chips);if(scope==="public")foot.append(edit);card.append(foot);
-  if(l.diigo||l.tags.length>6){const d=el("details");d.append(el("summary","Gegevens"+(l.tags.length>6?" · alle tags":"")));if(l.diigo){
+  if(l.diigo||l.enrichment||l.tags.length>6){const d=el("details");d.append(el("summary","Gegevens"+(l.tags.length>6?" · alle tags":"")));if(l.diigo){
     d.append(el("p","Bron: Diigo, record "+l.diigo.sourceIndex),el("p","Oorspronkelijke opslagdatum: "+dateText(l.createdAt)),el("p","Laatst bezocht: "+dateText(l.lastVisitAt)),el("p","Oorspronkelijke zichtbaarheid: "+(l.diigo.private?"Privé":"Openbaar")));
     if(l.localReason)d.append(el("p","Afgeschermd: "+l.localReason));
     if(l.updatedAt)d.append(el("p","Gewijzigd: "+dateText(l.updatedAt)));
+  }
+  if(l.enrichment){
+    const e=l.enrichment,labels={metadata:"Bron geopend",no_metadata:"Geen bruikbare omschrijving op de pagina",excluded:"Niet automatisch geopend (bijvoorbeeld een download of inlogadres)",title_mismatch:"Inhoud komt niet meer overeen met de oorspronkelijke link",unrelated_redirect:"Link verwijst naar andere inhoud",unrelated_content:"Website bevat inmiddels andere inhoud",other_language:"Geen Nederlandse of Engelse bronbeschrijving",fetch_error:"Pagina kon niet worden bereikt",non_html:"Geen leesbare webpagina"};
+    if(e.checkedAt)d.append(el("p","Website gecontroleerd: "+dateText(e.checkedAt)+" · "+(labels[e.status]||(e.status?.startsWith("http_")?"HTTP "+e.status.slice(5):"Niet bereikbaar"))));
+    if(e.descriptionSource)d.append(el("p","Omschrijving: "+e.descriptionSource.replace(/^Website: /,"")));
+    if(e.tagSource)d.append(el("p",e.tagSource.startsWith("Website")?"Tags aangevuld op basis van de pagina en bestaande tags.":"Tags aangevuld op basis van oorspronkelijke gegevens en bestaande tags."));
   }
   if(l.tags.length)d.append(el("p","Tags: "+l.tags.join(", ")));if(l.diigo?.tagsRaw!==undefined)d.append(el("p","Oorspronkelijke tags: "+l.diigo.tagsRaw));card.append(d);}
   return card;
@@ -84,7 +91,7 @@ function makeCard(l){
 async function render(){
   const ticket=++generation,meta=currentMeta();nav(meta);
   const words=search.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  $("resultsHeading").textContent=filter==="tag"?"Tag: "+selectedTag:filter==="untagged"?"Zonder tags":scope==="private"?"Afgeschermde links":"Alle openbare links";
+  $("resultsHeading").textContent=filter==="tag"?"Tag: "+(meta.flatMap(r=>r.tags).find(t=>t.toLowerCase()===selectedTag)||selectedTag):filter==="untagged"?"Zonder tags":filter==="noDescription"?"Zonder omschrijving":scope==="private"?"Afgeschermde links":"Alle openbare links";
   if(!catalogReady&&scope==="public")return;
   try{
     let searchIndex=null;
@@ -93,6 +100,7 @@ async function render(){
     const rows=meta.filter(r=>{
       if(year&&getYear(r)!==year)return false;
       if(filter==="untagged"&&r.tags?.length)return false;
+      if(filter==="noDescription"&&r.hasDescription!==false)return false;
       if(filter==="tag"&&!(r.tags||[]).some(t=>t.toLowerCase()===selectedTag))return false;
       if(!words.length)return true;
       const rec=r.record||r.changed,hay=rec?[r.title,rec.url,rec.description,...r.tags].join(" ").toLowerCase():searchIndex?.get(r.id)||"";
@@ -136,7 +144,7 @@ $("closeDialog").addEventListener("click",()=>{if(!busy)$("dialog").close();});
 $("dialog").addEventListener("cancel",e=>{if(busy)e.preventDefault();});
 $("dialog").addEventListener("close",()=>{$("token").value="";editRecord=null;});
 $("newLink").addEventListener("click",()=>openForm());$("emptyAdd").addEventListener("click",()=>openForm());
-$("allFilter").addEventListener("click",()=>changeScope("public"));$("privateFilter").addEventListener("click",()=>changeScope("private"));$("untaggedFilter").addEventListener("click",()=>changeFilter("untagged"));
+$("allFilter").addEventListener("click",()=>changeScope("public"));$("privateFilter").addEventListener("click",()=>changeScope("private"));$("untaggedFilter").addEventListener("click",()=>changeFilter("untagged"));$("noDescriptionFilter").addEventListener("click",()=>changeFilter("noDescription"));
 $("year").addEventListener("change",e=>{year=e.target.value;page=1;render();});
 $("tagSearch").addEventListener("input",e=>{tagQuery=e.target.value;tagLimit=35;nav(currentMeta());});
 $("moreTags").addEventListener("click",()=>{tagLimit+=50;nav(currentMeta());});
