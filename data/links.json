@@ -4,12 +4,15 @@
     {
       "url": "https://www.bright.nl/nieuws/2174344/salesforce-topman-ai-agenten-gaan-straks-ook-werknemers-aansturen.html",
       "title": "Salesforce-topman: AI-agenten gaan straks ook werknemers aansturen",
-      "description": "",
+      "description": "Je volgende opdracht op kantoor komt misschien niet van je manager, maar van een AI-systeem. Remko Reinders, directeur van Salesforce Nederland, denkt dat kunstmatige intelligentie straks niet alleen werk uitvoert, maar ook deels bepaalt wie welke taken krijgt.",
       "tags": [
-        "Links"
+        "AI",
+        "Agents",
+        "Digitale geletterdheid"
       ],
       "id": "d71b89d2-fffd-467c-a8e1-a8fcfac9090c",
-      "createdAt": "2026-12-29T21:47:00.320Z"
+      "createdAt": "2026-12-29T21:47:00.320Z",
+      "updatedAt": "2026-12-29T21:48:21.226Z"
     },
     {
       "url": "https://prompts.allardstrijker.nl/?prompt=ToetsAdaptieveToetsAIAct",
