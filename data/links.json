@@ -2,6 +2,16 @@
   "version": 1,
   "links": [
     {
+      "url": "https://crcplnnr.allardstrijker.nl/",
+      "title": "CRCPLNNR | Curriculumplanner",
+      "description": "Deze app helpt je om onderwijs te ontwikkelen vanaf kerndoelen, kwalificatiedossiers of een landelijk opleidingsprofiel tot toetsprogramma’s, cursussen, lessen, toetsen en leeractiviteiten aan toe met behulp van AI",
+      "tags": [
+        "AI"
+      ],
+      "id": "ad2a2d73-1107-4d9d-85ad-62f70c83b993",
+      "createdAt": "2026-12-29T21:57:31.887Z"
+    },
+    {
       "url": "https://www.bright.nl/nieuws/2174344/salesforce-topman-ai-agenten-gaan-straks-ook-werknemers-aansturen.html",
       "title": "Salesforce-topman: AI-agenten gaan straks ook werknemers aansturen",
       "description": "Je volgende opdracht op kantoor komt misschien niet van je manager, maar van een AI-systeem. Remko Reinders, directeur van Salesforce Nederland, denkt dat kunstmatige intelligentie straks niet alleen werk uitvoert, maar ook deels bepaalt wie welke taken krijgt.",
