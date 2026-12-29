@@ -2,6 +2,16 @@
   "version": 1,
   "links": [
     {
+      "url": "https://nieuws.allardstrijker.nl/",
+      "title": "Onderwijsnieuws | Allard Strijker",
+      "description": "Deze website verzamelt elke dag nieuws over onderwijs, toetsing en onderzoek.",
+      "tags": [
+        "AI"
+      ],
+      "id": "14ca1e27-1b7f-48b4-ae5d-8c8b46c65e7a",
+      "createdAt": "2026-12-29T22:11:43.165Z"
+    },
+    {
       "url": "https://curriculumontwikkeling.allardstrijker.nl/",
       "title": "Curriculumontwikkeling HBO | Curriculumontwikkeling HBO",
       "description": "Curriculumontwerp in het hoger beroepsonderwijs vraagt om meer dan het formuleren van leerresultaten of het ontwerpen van losse lessen. Het vraagt om een samenhangend geheel waarin doelen, onderwijs en toetsing elkaar versterken en waarin zichtbaar wordt hoe studenten zich ontwikkelen tot beginnend beroepsbeoefenaar.",
