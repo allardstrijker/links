@@ -2,6 +2,16 @@
   "version": 1,
   "links": [
     {
+      "url": "https://mindmaps.allardstrijker.nl/",
+      "title": "Mindmap Bibliotheek",
+      "description": "Verzameling van mindmaps, sjablonen voor het onderwijs, toetsing en onderzoek",
+      "tags": [
+        "AI"
+      ],
+      "id": "84e4ecda-1cf0-4007-8d4d-05a24d17005f",
+      "createdAt": "2026-12-29T22:18:55.103Z"
+    },
+    {
       "url": "https://ainieuws.allardstrijker.nl/",
       "title": "AI nieuws | Allard Strijker",
       "description": "Deze website verzamelt elke dag nieuws over AI, innovatie, onderwijs, toetsing en onderzoek.",
