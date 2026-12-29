@@ -2,6 +2,16 @@
   "version": 1,
   "links": [
     {
+      "url": "https://ainieuws.allardstrijker.nl/",
+      "title": "AI nieuws | Allard Strijker",
+      "description": "Deze website verzamelt elke dag nieuws over AI, innovatie, onderwijs, toetsing en onderzoek.",
+      "tags": [
+        "AI"
+      ],
+      "id": "035d939e-83f5-42fb-b73b-d1436bff99b4",
+      "createdAt": "2026-12-29T22:16:00.733Z"
+    },
+    {
       "url": "https://nieuws.allardstrijker.nl/",
       "title": "Onderwijsnieuws | Allard Strijker",
       "description": "Deze website verzamelt elke dag nieuws over onderwijs, toetsing en onderzoek.",
