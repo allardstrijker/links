@@ -44,13 +44,17 @@
     },
     {
       "url": "https://toetsingai.allardstrijker.nl/",
-      "title": "AI en Toetsing | AI en Toetsing",
+      "title": "AI en Toetsing",
       "description": "hbo-docenten met minimale voorkennis van AI. De cursus start daarom niet bij technische uitleg, maar bij herkenbare onderwijs- en toetsvragen: wat verandert er door generatieve AI, welke opdrachten zijn kwetsbaar geworden, en hoe zorg je dat je nog steeds eerlijk en goed kunt beoordelen wat een student zelf kent en kan?",
       "tags": [
-        "AI"
+        "AI",
+        "Toetsing",
+        "Onderwijs",
+        "Cursus"
       ],
       "id": "b453d92f-c7d7-4adf-bf04-5655cffccd28",
-      "createdAt": "2026-12-29T22:00:32.545Z"
+      "createdAt": "2026-12-29T22:00:32.545Z",
+      "updatedAt": "2026-12-29T22:19:48.765Z"
     },
     {
       "url": "https://crcplnnrhbo.allardstrijker.nl/",
